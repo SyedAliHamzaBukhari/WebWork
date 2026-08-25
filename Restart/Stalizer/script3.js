@@ -27,10 +27,15 @@ function sum() { console.log(arguments[0], arguments[1]); } ;   sum(10, 20); // 
     // Collected values support normal array methods like `.reduce()`, `.map()`, etc.
     // There can only be 1 rest parameter per function definition.
 
+// reduce(): Reduces an array to a single value
+// Format:
+    // reduce((accumulator, currentValue) => accumulator + currentValue, 0)
+
+    // In the reduce method, what is the accumulator ? The current element being processed
+    // Result if initial val isn't provided to the method? Uses 1st element of arr as i.value
 function sum(...numbers) { return numbers.reduce((a, b) => a + b, 0); } ;   console.log(sum(10, 20, 30)); // 60
 
-console.log("Bl + 64n @grind")
-// made in Japan
+
 
 
 
@@ -78,7 +83,7 @@ function pyramid(str, int, bool) {
     }
     return result;
 }
-*/
+// */
 
 // /*   Q.4) Fib Sum Calculator
 function sumFibs(num) {
@@ -137,5 +142,21 @@ function convertHTML(str) {
         str = str.replaceAll(key, obj[key]);
     }
     return str;
+}
+// */
+
+// /*  Q.9) Library Manager
+function getBookInformation(catalog) {          // Book and Author name
+  return catalog.map(book => `${book.title} by ${book.author}`).join("\n");
+}
+function getBookSummaries(catalog) {            // Book summaries
+  return catalog.map((book) => book.about).join("\n");
+}
+function getBooksByAuthor(catalog, author) {    // Books of 1 Author
+  return catalog.filter((book) => book.author === author);
+}
+function getTotalPages(catalog) {               // No. of Pages
+    let t = catalog.reduce((acc, curr) => acc + curr.pages, 0) ;
+    return t ;
 }
 // */
